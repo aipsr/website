@@ -720,7 +720,7 @@ body.page-index .hero {
 }
 .home-policy-banner h2 {
   font-family: var(--font-serif);
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-size: clamp(20px, 2vw, 26px);
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;

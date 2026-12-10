@@ -10,7 +10,6 @@ from __future__ import annotations
 import html
 import json
 import re
-from datetime import date
 from pathlib import Path
 
 
@@ -224,7 +223,11 @@ def render_head(meta: dict[str, str]) -> str:
         "stylesheets": stylesheets,
         "structured_data": render_structured_data(meta, canonical_url, description),
     }
-    return managed("head", render_template(read_include("head.html"), context))
+    rendered = render_template(read_include("head.html"), context)
+    if meta["filename"] == "noticia-escenarios-economicos-ia.html":
+        # Avoid a redundant description in messaging-app link previews.
+        rendered = re.sub(r'^\s*<meta (?:name="description"|property="og:description"|name="twitter:description")[^>]*>\n', '', rendered, flags=re.MULTILINE)
+    return managed("head", rendered)
 
 
 def render_structured_data(meta: dict[str, str], canonical_url: str, description: str) -> str:
@@ -468,11 +471,9 @@ def build_page(filename: str, meta: dict[str, str]) -> None:
 
 
 def write_seo_files() -> None:
-    today = date.today().isoformat()
     sitemap_urls = [
         "  <url>\n"
         f"    <loc>{canonical_for(filename)}</loc>\n"
-        f"    <lastmod>{today}</lastmod>\n"
         "  </url>"
         for filename in PAGES
     ]

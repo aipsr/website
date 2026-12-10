@@ -5,5 +5,7 @@ This repository is the website of REDES-IA (https://redes-ia.org/), a network of
 - Static HTML/CSS site, deployed on Netlify from GitHub (github.com/aipsr/website). Preserve the static structure unless there is a strong reason to add tooling.
 - Content may be in Spanish, Catalan and English; keep each page in its own language.
 - Keep the tone clear and evidence-based, aimed at informed non-specialists.
-- Ask before pushing to GitHub: pushing publishes the site.
+- Use a private checkout outside shared sync folders. Start from an up-to-date main branch and make each change on a separate branch; never push directly to main.
+- Ask before pushing to GitHub. Open a pull request, run the build and site checks, and review the changed pages. Merging into main publishes the site.
+- Write commit messages in English. Seek a second person's review for homepage, design and template changes.
 - Avoid unrelated refactors or visual churn.
