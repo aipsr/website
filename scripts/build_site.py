@@ -43,6 +43,14 @@ NAV = [
 ]
 
 PAGES = {
+    "noticia-escenarios-economicos-ia.html": {
+        "layout": "main",
+        "active": "index",
+        "title": "Más de 50 representantes del ámbito académico, las instituciones públicas y la sociedad civil debaten en Barcelona cómo preparar España para los impactos económicos y sociales de la IA avanzada | REDES-IA",
+        "description": "Más de 50 representantes debaten en Barcelona cómo preparar España para los impactos económicos y sociales de la IA avanzada.",
+        "description_ca": "Més de 50 representants debaten a Barcelona com preparar Espanya per als impactes econòmics i socials de la IA avançada.",
+        "description_en": "More than 50 representatives discuss in Barcelona how to prepare Spain for the economic and social impacts of advanced AI.",
+    },
     "index.html": {
         "layout": "main",
         "active": "index",
